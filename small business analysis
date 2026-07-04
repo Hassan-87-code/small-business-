@@ -1,0 +1,447 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "c8776604-ca07-4d1b-929d-2a847e4fde02",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>Order_ID</th>\n",
+       "      <th>Date</th>\n",
+       "      <th>Region</th>\n",
+       "      <th>Product</th>\n",
+       "      <th>Category</th>\n",
+       "      <th>Sales</th>\n",
+       "      <th>Quantity</th>\n",
+       "      <th>Profit</th>\n",
+       "      <th>Customer_Type</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>1001</td>\n",
+       "      <td>2026-01-05</td>\n",
+       "      <td>Nairobi</td>\n",
+       "      <td>Laptop</td>\n",
+       "      <td>Electronics</td>\n",
+       "      <td>1200</td>\n",
+       "      <td>2</td>\n",
+       "      <td>300</td>\n",
+       "      <td>Corporate</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>1002</td>\n",
+       "      <td>2026-01-06</td>\n",
+       "      <td>Mombasa</td>\n",
+       "      <td>Printer</td>\n",
+       "      <td>Electronics</td>\n",
+       "      <td>450</td>\n",
+       "      <td>3</td>\n",
+       "      <td>90</td>\n",
+       "      <td>Retail</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>1003</td>\n",
+       "      <td>2026-01-07</td>\n",
+       "      <td>Kisumu</td>\n",
+       "      <td>Office Chair</td>\n",
+       "      <td>Furniture</td>\n",
+       "      <td>350</td>\n",
+       "      <td>2</td>\n",
+       "      <td>80</td>\n",
+       "      <td>Corporate</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>3</th>\n",
+       "      <td>1004</td>\n",
+       "      <td>2026-01-08</td>\n",
+       "      <td>Nakuru</td>\n",
+       "      <td>Desk</td>\n",
+       "      <td>Furniture</td>\n",
+       "      <td>500</td>\n",
+       "      <td>1</td>\n",
+       "      <td>120</td>\n",
+       "      <td>Retail</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>4</th>\n",
+       "      <td>1005</td>\n",
+       "      <td>2026-01-09</td>\n",
+       "      <td>Nairobi</td>\n",
+       "      <td>Mouse</td>\n",
+       "      <td>Electronics</td>\n",
+       "      <td>50</td>\n",
+       "      <td>10</td>\n",
+       "      <td>20</td>\n",
+       "      <td>Retail</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "   Order_ID        Date   Region       Product     Category  Sales  Quantity  \\\n",
+       "0      1001  2026-01-05  Nairobi        Laptop  Electronics   1200         2   \n",
+       "1      1002  2026-01-06  Mombasa       Printer  Electronics    450         3   \n",
+       "2      1003  2026-01-07   Kisumu  Office Chair    Furniture    350         2   \n",
+       "3      1004  2026-01-08   Nakuru          Desk    Furniture    500         1   \n",
+       "4      1005  2026-01-09  Nairobi         Mouse  Electronics     50        10   \n",
+       "\n",
+       "   Profit Customer_Type  \n",
+       "0     300     Corporate  \n",
+       "1      90        Retail  \n",
+       "2      80     Corporate  \n",
+       "3     120        Retail  \n",
+       "4      20        Retail  "
+      ]
+     },
+     "execution_count": 4,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    " import pandas as pd\n",
+    "from io import StringIO\n",
+    "\n",
+    "data = \"\"\"\n",
+    "Order_ID,Date,Region,Product,Category,Sales,Quantity,Profit,Customer_Type\n",
+    "1001,2026-01-05,Nairobi,Laptop,Electronics,1200,2,300,Corporate\n",
+    "1002,2026-01-06,Mombasa,Printer,Electronics,450,3,90,Retail\n",
+    "1003,2026-01-07,Kisumu,Office Chair,Furniture,350,2,80,Corporate\n",
+    "1004,2026-01-08,Nakuru,Desk,Furniture,500,1,120,Retail\n",
+    "1005,2026-01-09,Nairobi,Mouse,Electronics,50,10,20,Retail\n",
+    "\"\"\"\n",
+    "\n",
+    "df = pd.read_csv(StringIO(data))\n",
+    "\n",
+    "df.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "a239ba26-2c13-424a-aa94-cfcbde9c1fdc",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Total Revenue: $ 2550\n"
+     ]
+    }
+   ],
+   "source": [
+    "total_revenue = df['Sales'].sum()\n",
+    "\n",
+    "print(\"Total Revenue: $\", total_revenue)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "f1823c62-afc8-476d-a1be-d80d5eb3ebd0",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Total Profit: $ 610\n"
+     ]
+    }
+   ],
+   "source": [
+    "total_profit = df['Profit'].sum()\n",
+    "\n",
+    "print(\"Total Profit: $\", total_profit)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "17ed3efb-23af-49c4-ba11-e2af73f5a212",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Product\n",
+      "Mouse           10\n",
+      "Printer          3\n",
+      "Laptop           2\n",
+      "Office Chair     2\n",
+      "Desk             1\n",
+      "Name: Quantity, dtype: int64\n"
+     ]
+    }
+   ],
+   "source": [
+    "top_products = df.groupby('Product')['Quantity'].sum().sort_values(ascending=False)\n",
+    "\n",
+    "print(top_products)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "83cc3de5-f8d7-4bb3-8754-6f4516d347d5",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Product\n",
+      "Laptop          1200\n",
+      "Desk             500\n",
+      "Printer          450\n",
+      "Office Chair     350\n",
+      "Mouse             50\n",
+      "Name: Sales, dtype: int64\n"
+     ]
+    }
+   ],
+   "source": [
+    "revenue_by_product = df.groupby('Product')['Sales'].sum().sort_values(ascending=False)\n",
+    "\n",
+    "print(revenue_by_product)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "657daa51-fa5b-4f87-85b5-f09bcbe9934f",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Region\n",
+      "Nairobi    1250\n",
+      "Nakuru      500\n",
+      "Mombasa     450\n",
+      "Kisumu      350\n",
+      "Name: Sales, dtype: int64\n"
+     ]
+    }
+   ],
+   "source": [
+    "region_sales = df.groupby('Region')['Sales'].sum().sort_values(ascending=False)\n",
+    "\n",
+    "print(region_sales)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "91f4ac25-2d44-4378-a0bb-819a98db92d7",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Date\n",
+      "1    2550\n",
+      "Name: Sales, dtype: int64\n"
+     ]
+    }
+   ],
+   "source": [
+    "df['Date'] = pd.to_datetime(df['Date'])\n",
+    "\n",
+    "monthly_sales = df.groupby(df['Date'].dt.month)['Sales'].sum()\n",
+    "\n",
+    "print(monthly_sales)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "772f5392-71e7-4164-a3a1-6488bf94a9aa",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Defaulting to user installation because normal site-packages is not writeable\n",
+      "Looking in links: /usr/share/pip-wheels\n",
+      "Requirement already satisfied: numpy in ./.local/lib/python3.9/site-packages (2.0.2)\n",
+      "Note: you may need to restart the kernel to use updated packages.\n"
+     ]
+    }
+   ],
+   "source": [
+    "pip install --upgrade numpy"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "63b2ae04-9de3-4aa4-b75e-fc8c59b5fde7",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "3.9.12 (main, Apr  5 2022, 06:56:58) \n",
+      "[GCC 7.5.0]\n",
+      "2.0.2\n"
+     ]
+    }
+   ],
+   "source": [
+    "import sys\n",
+    "print(sys.version)\n",
+    "\n",
+    "import numpy\n",
+    "print(numpy.__version__)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "2379f82d-700c-40cf-a452-dd6b32edf0d2",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Found existing installation: numpy 2.0.2\n",
+      "Uninstalling numpy-2.0.2:\n",
+      "  Would remove:\n",
+      "    /home/bad7f3f3-0293-4702-aa55-4ab0cc709489/.local/bin/f2py\n",
+      "    /home/bad7f3f3-0293-4702-aa55-4ab0cc709489/.local/bin/numpy-config\n",
+      "    /home/bad7f3f3-0293-4702-aa55-4ab0cc709489/.local/lib/python3.9/site-packages/numpy-2.0.2.dist-info/*\n",
+      "    /home/bad7f3f3-0293-4702-aa55-4ab0cc709489/.local/lib/python3.9/site-packages/numpy.libs/libgfortran-040039e1-0352e75f.so.5.0.0\n",
+      "    /home/bad7f3f3-0293-4702-aa55-4ab0cc709489/.local/lib/python3.9/site-packages/numpy.libs/libquadmath-96973f99-934c22de.so.0.0.0\n",
+      "    /home/bad7f3f3-0293-4702-aa55-4ab0cc709489/.local/lib/python3.9/site-packages/numpy.libs/libscipy_openblas64_-99b71e71.so\n",
+      "    /home/bad7f3f3-0293-4702-aa55-4ab0cc709489/.local/lib/python3.9/site-packages/numpy/*\n",
+      "Proceed (Y/n)? "
+     ]
+    }
+   ],
+   "source": [
+    "pip uninstall numpy"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "9a88898c-4d09-4b8c-ad16-523ec7440d56",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "pip install numpy==1.26.4"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d8e0ff06-b27d-4ed3-aae0-84d50d5f8884",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import numpy as np\n",
+    "import pandas as pd\n",
+    "import matplotlib.pyplot as plt\n",
+    "\n",
+    "print(\"NumPy version:\", np.__version__)\n",
+    "print(\"Pandas loaded successfully!\")\n",
+    "print(\"Matplotlib loaded successfully!\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "dd12e236-bb1f-422f-97a9-cb0a77f891da",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "3.9.12 (main, Apr  5 2022, 06:56:58) \n",
+      "[GCC 7.5.0]\n",
+      "1.26.4\n"
+     ]
+    }
+   ],
+   "source": [
+    "import sys\n",
+    "print(sys.version)\n",
+    "\n",
+    "import numpy\n",
+    "print(numpy.__version__)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "757ca235-392a-41a0-b183-9204857d18bc",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "50f4dbab-bff0-4451-9d11-055feb129482",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "anaconda-2022.05-py39",
+   "language": "python",
+   "name": "conda-env-anaconda-2022.05-py39-py"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.9.12"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
